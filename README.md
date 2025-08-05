@@ -1,6 +1,6 @@
 # Hello World Flask Application
 
-A simple "Hello, World!" web application built with Python and Flask.
+A simple "Hello, World!" web application built with Python, Flask, and uv.
 
 ## Features
 
@@ -8,11 +8,13 @@ A simple "Hello, World!" web application built with Python and Flask.
 - RESTful API endpoint (`/api/hello`)
 - Interactive button to test the API
 - Responsive design that works on all devices
+- Production-ready with Gunicorn
+- Docker containerization
 
 ## Prerequisites
 
-- Python 3.7 or higher
-- pip (Python package installer)
+- Python 3.8 or higher
+- uv (modern Python package manager)
 
 ## Installation
 
@@ -22,30 +24,36 @@ A simple "Hello, World!" web application built with Python and Flask.
    cd hello-world-again
    ```
 
-2. Create a virtual environment (recommended):
+2. Install dependencies using uv:
    ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
+   uv sync
    ```
 
 ## Running the Application
 
-1. Start the Flask development server:
-   ```bash
-   python app.py
-   ```
+### Development Mode
+```bash
+uv run python app.py
+```
 
-2. Open your web browser and navigate to:
+### Production Mode
+```bash
+uv run gunicorn -c gunicorn.conf.py wsgi:app
+```
+
+### Docker
+```bash
+# Build the container
+docker build -t hello-world-again .
+
+# Run the container
+docker run -d -p 5000:5000 --name hello-world-app hello-world-again
+```
+
+3. Open your web browser and navigate to:
    ```
    http://localhost:5000
    ```
-
-3. You should see the "Hello, World!" page with a beautiful gradient background.
 
 ## API Endpoints
 
@@ -57,11 +65,16 @@ A simple "Hello, World!" web application built with Python and Flask.
 ```
 hello-world-again/
 ├── app.py              # Main Flask application
-├── requirements.txt    # Python dependencies
-├── .gitignore         # Git ignore file
-├── README.md          # This file
+├── wsgi.py             # WSGI entry point for Gunicorn
+├── gunicorn.conf.py    # Gunicorn configuration
+├── pyproject.toml      # Project configuration and dependencies
+├── uv.lock             # Locked dependency versions
+├── Dockerfile          # Docker container configuration
+├── .dockerignore       # Docker ignore file
+├── .gitignore          # Git ignore file
+├── README.md           # This file
 └── templates/
-    └── index.html     # HTML template
+    └── index.html      # HTML template
 ```
 
 ## Development
@@ -70,6 +83,11 @@ The application runs in debug mode by default, which means:
 - Code changes will automatically reload the server
 - Detailed error messages are displayed
 - The server is accessible from other devices on the network
+
+## Dependencies
+
+- **Flask** - Web framework
+- **Gunicorn** - Production WSGI server (optional dependency)
 
 ## Customization
 
